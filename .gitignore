@@ -1,0 +1,12 @@
+__pycache__/
+*.py[oc]
+
+# Virtual environment (rebuilt by uv sync)
+.venv
+
+# Caches written by the notebooks (safe to delete)
+__marimo__/
+*_fleet_stats_cache.json
+
+# macOS folder metadata
+.DS_Store

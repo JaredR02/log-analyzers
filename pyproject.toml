@@ -1,0 +1,13 @@
+[project]
+name = "log-analyzers"
+version = "0.1.0"
+description = "marimo notebooks for analysing drone and rover logs"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "marimo>=0.25.2",
+    "numpy>=2.5.4",
+    "pandas>=3.1.1",
+    "plotly>=7.1.0",
+    "pyulog>=1.3.0",
+]

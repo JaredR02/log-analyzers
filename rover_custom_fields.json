@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Link_Quality",
+    "topic": "link_sta_79_99",
+    "expr": "100-pl_ratio"
+  },
+  {
+    "name": "Link_Rssi",
+    "topic": "link_sta_79_99",
+    "expr": "rssi"
+  },
+  {
+    "name": "Link_RSSI",
+    "topic": "link_sta_79_99",
+    "expr": "rssi"
+  },
+  {
+    "name": "compass_mag0",
+    "topic": "MAG",
+    "expr": "sqrt(MagX**2+MagY**2+MagZ**2)"
+  },
+  {
+    "name": "compass_mag1",
+    "topic": "MAG_1",
+    "expr": "sqrt(MagX**2+MagY**2+MagZ**2)"
+  },
+  {
+    "name": "compass_mag2",
+    "topic": "MAG_2",
+    "expr": "sqrt(MagX**2+MagY**2+MagZ**2)"
+  }
+]

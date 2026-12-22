@@ -1,0 +1,57 @@
+[
+  {
+    "name": "stated_sensitivity",
+    "topic": "radio_status",
+    "expr": "-101"
+  },
+  {
+    "name": "floor_dBm",
+    "topic": "radio_log",
+    "expr": "col(\"radio_log\", \"1RSS(dB)\") - RSNR_dB"
+  },
+  {
+    "name": "snr_db",
+    "topic": "radio_status",
+    "expr": "np.where(noise>127, noise-256, noise)"
+  },
+  {
+    "name": "Link_Quality",
+    "topic": "radio_status",
+    "expr": "np.round(rssi / 2.55)"
+  },
+  {
+    "name": "Signal_Strength_dB",
+    "topic": "radio_status",
+    "expr": "remote_rssi*-1"
+  },
+  {
+    "name": "clipping_avg",
+    "topic": "vehicle_imu_status",
+    "expr": "smooth(diff((\n    accel_clipping_0 + accel_clipping_1 + accel_clipping_2 + gyro_clipping_0 + gyro_clipping_1 + gyro_clipping_2\n    + col(\"vehicle_imu_status[1]\", \"accel_clipping[0]\") + col(\"vehicle_imu_status[1]\", \"accel_clipping[1]\") + col(\"vehicle_imu_status[1]\", \"accel_clipping[2]\")\n    + col(\"vehicle_imu_status[1]\", \"gyro_clipping[0]\") + col(\"vehicle_imu_status[1]\", \"gyro_clipping[1]\") + col(\"vehicle_imu_status[1]\", \"gyro_clipping[2]\")\n    + col(\"vehicle_imu_status[2]\", \"accel_clipping[0]\") + col(\"vehicle_imu_status[2]\", \"accel_clipping[1]\") + col(\"vehicle_imu_status[2]\", \"accel_clipping[2]\")\n    + col(\"vehicle_imu_status[2]\", \"gyro_clipping[0]\") + col(\"vehicle_imu_status[2]\", \"gyro_clipping[1]\") + col(\"vehicle_imu_status[2]\", \"gyro_clipping[2]\")\n) / 3), 2)"
+  },
+  {
+    "name": "mag0_magnitude",
+    "topic": "sensor_mag",
+    "expr": "sqrt(x**2+y**2+z**2)"
+  },
+  {
+    "name": "mag1_magnitude",
+    "topic": "sensor_mag[1]",
+    "expr": "sqrt(x**2+y**2+z**2)"
+  },
+  {
+    "name": "mag2_magnitude",
+    "topic": "sensor_mag[2]",
+    "expr": "sqrt(x**2+y**2+z**2)"
+  },
+  {
+    "name": "dual_gps_heading",
+    "topic": "sensor_gps",
+    "expr": "np.rad2deg(heading)"
+  },
+  {
+    "name": "GPS_Sat_Diff",
+    "topic": "sensor_gps",
+    "expr": "satellites_used - col(\"sensor_gps[1]\", \"satellites_used\")"
+  }
+]

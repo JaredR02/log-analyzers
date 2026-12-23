@@ -10,3 +10,6 @@ __marimo__/
 
 # macOS folder metadata
 .DS_Store
+
+# macOS zip metadata
+__MACOSX/

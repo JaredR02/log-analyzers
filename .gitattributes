@@ -1,0 +1,2 @@
+logs/**/*.ulg filter=lfs diff=lfs merge=lfs -text
+logs/**/*.bin filter=lfs diff=lfs merge=lfs -text
